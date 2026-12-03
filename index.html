@@ -22,7 +22,7 @@ img{max-width:100%}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 ::selection{background:var(--red);color:#fff}
 .wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-section{padding:clamp(5rem,12vw,9rem) 0}
+section{padding:clamp(5rem,3vw,9rem) 0}
 h1,h2,h3{font-family:var(--d);margin:0;line-height:1;letter-spacing:-.02em}
 h2{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:700;font-stretch:80%;max-width:14ch}
 p{max-width:62ch}
@@ -98,11 +98,39 @@ input,textarea{cursor:text}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
 .tags li{border:1px solid var(--line);border-radius:99px;padding:.15rem .8rem;font-size:.9rem;color:#ccc;transition:border-color .2s,color .2s}
 .sk:hover .tags li{border-color:#555}.tags li:hover{border-color:var(--red);color:#fff}
-.tl{margin:5rem 0 0;padding:0;list-style:none;border-left:1px solid var(--line)}
-.tl li{position:relative;padding:0 0 2.6rem 2rem;display:grid;grid-template-columns:11rem 1fr;gap:1rem}
-.tl li::before{content:"";position:absolute;left:-6px;top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--red);transition:background .3s}
-.tl li:hover::before{background:var(--red)}
-.tl time{color:var(--mut);font-variant-numeric:tabular-nums}.tl h3{font-size:1.4rem;font-weight:600;margin-bottom:.4rem}.tl p{margin:0}
+/* certifications */
+.tl{margin:3.5rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;position:relative}
+.tl::before{content:"Certifications";display:block;font:700 clamp(1.4rem,3vw,2.1rem)/1 var(--d);font-stretch:80%;letter-spacing:-.02em;padding:1.1rem 1.3rem;border-bottom:1px solid var(--line)}
+.tl li{position:relative;display:grid;grid-template-columns:clamp(3.2rem,7vw,5rem) 1fr auto;align-items:center;gap:1.1rem;padding:1.3rem 1.3rem;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate;--gx:100%;--gy:50%;background:radial-gradient(55% 150% at var(--gx) var(--gy),rgba(255,45,45,.2),transparent 68%),radial-gradient(35% 100% at 0% 0%,rgba(255,45,45,.09),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 1px,transparent 1px 16px),linear-gradient(180deg,#0c0c0c,#040404);transition:box-shadow .5s,background-size .5s}
+.tl li:nth-child(2){transition-delay:.12s;--gx:0%;--gy:60%}.tl li:nth-child(3){transition-delay:.24s;--gx:100%;--gy:100%}
+.tl li::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgba(255,45,45,.14) 50%,transparent 62%) 0 0/260% 100%,linear-gradient(90deg,transparent,rgba(255,45,45,.7),transparent) 50% 100%/60% 1px no-repeat;animation:cdsheen 9s linear infinite}
+@keyframes cdsheen{0%{background-position:130% 0,50% 100%}100%{background-position:-130% 0,50% 100%}}
+.tl li::before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.tl li:hover{box-shadow:inset 0 0 90px -30px rgba(255,45,45,.4)}.tl li:hover::before{transform:none}
+.cd-sp{position:absolute;z-index:-1;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);opacity:0;animation:cdtw 3.2s ease-in-out infinite}
+.cd-sp:nth-of-type(1){right:22%;top:24%}.cd-sp:nth-of-type(2){right:9%;top:68%;animation-delay:1.1s;width:4px;height:4px}.cd-sp:nth-of-type(3){right:30%;top:72%;animation-delay:2.1s;width:5px;height:5px}
+@keyframes cdtw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.2)}}
+.cd-no{font:300 clamp(2.2rem,5vw,3.4rem)/.85 var(--d);font-stretch:75%;letter-spacing:-.04em;color:#fff;transition:color .4s}
+.tl li:hover .cd-no{color:#fff;text-shadow:0 0 18px rgba(255,45,45,.7)}
+.cd-main{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.tl h3.cd-name{font-size:clamp(1.1rem,1.9vw,1.4rem);font-weight:600;font-stretch:90%;line-height:1.15;letter-spacing:-.01em;margin:0}
+.cd-en{color:var(--mut);font-size:.88rem;margin:0}
+.cd-iss{position:relative;isolation:isolate;display:inline-flex;align-items:center;color:#fff;font:700 .95rem/1.3 var(--d);letter-spacing:.01em;margin:.2rem 0 0;max-width:none;padding:.3rem 0;overflow:visible}
+.cd-iss span{position:relative;z-index:1;text-shadow:0 0 12px rgba(0,0,0,.9)}
+.cd-logo{position:relative;flex:none;width:1.7rem;height:1.7rem;margin-right:.6rem;object-fit:contain;border-radius:5px;background:rgba(255,255,255,.08);padding:2px;opacity:.9;z-index:1;pointer-events:none;transition:opacity .3s,transform .3s}
+.tl li:hover .cd-logo{opacity:1;transform:scale(1.08)}
+.cd-logo.ph{display:grid;place-items:center;padding:0;border:1.5px dashed rgba(255,45,45,.7);background:rgba(255,45,45,.1);font:700 .42rem var(--b);letter-spacing:.08em;color:var(--red)}
+.cd-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem}
+.cd-tags span{border:1px solid var(--line);border-radius:99px;padding:.1rem .7rem;font-size:.8rem;color:#ccc;transition:border-color .2s,color .2s}
+.cd-tags span{color:var(--red);border-color:rgba(255,45,45,.5)}
+.tl li:hover .cd-tags span{border-color:#555}.tl li:hover .cd-tags span{border-color:var(--red)}
+.cd-ic{width:clamp(130px,15vw,190px);aspect-ratio:10/7;display:block;flex:none;color:#fff;position:relative;transform:rotate(3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .5s;filter:drop-shadow(0 12px 22px rgba(0,0,0,.7))}
+.cd-ic svg{width:100%;height:100%;display:block;overflow:visible}
+.cd-ic .rb{fill:var(--red);stroke:none}
+.cd-ic .sl{stroke:var(--red)}
+.cd-ic .pp{fill:rgba(255,255,255,.045)}
+.tl li:hover .cd-ic{transform:rotate(-1.5deg) translateY(-6px) scale(1.06);filter:drop-shadow(0 16px 30px rgba(255,45,45,.55))}
+.tl time{display:none}
 /* projects */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,2.4vw,2rem);margin-top:3.5rem}
 .card{grid-column:span 6;display:flex;flex-direction:column;gap:1rem}
@@ -193,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 4rem}
 
 @media(max-width:900px){.skills{grid-template-columns:1fr 1fr}.about,.ct{grid-template-columns:1fr}.photo{max-width:380px}
 .card,.card:nth-child(n){grid-column:span 12;margin-top:0}.card .pv,.card:nth-child(n) .pv{aspect-ratio:16/10}}
-@media(max-width:560px){.skills{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:.2rem}.cta .btn{flex:1 1 100%;justify-content:center}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}.tl li{grid-template-columns:1fr;gap:1rem}.cd-ic{width:min(190px,60%);margin-top:.3rem}.cta .btn{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -277,6 +305,8 @@ footer{border-top:1px solid var(--line);padding:3rem 0 4rem}
 <script>
 /* ===== Edit your content here ===== */
 const CONFIG={email:"froxbusiness676@gmail.com"};
+/* Academy logo shown behind the academy name in the certificates. Put your logo file here (png/svg/webp), e.g. "images/ari-logo.png" or a full https:// link */
+const ACADEMY_LOGO="/Images/Bilgi.png";
 const IC={"py": "python", "js": "javascript", "sql": "sql", "blender": "blender", "unity": "unity", "roblox": "roblox-studio", "fl": "fl-studio","csharp": "csharp","visualstudiocode": "visual-studio-code","pycharm": "pycharm","visualstudiocommunity": "visual-studio-community","Blockbench": "blockbench"};
 const LG={py:"Python",js:"JavaScript",blender:"Blender",unity:"Unity",roblox:"Roblox Studio",fl:"FL Studio",sql:"SQL",csharp:"C#",visualstudiocode:"Visual Studio Code",pycharm:"PyCharm",visualstudiocommunity:"Visual Studio Community",Blockbench:"Blockbench"};
 const chip=(k,n=1)=>`<span class="chip" title="${LG[k]}"><img class="lg" src="icons/${IC[k]}.svg" alt="" aria-hidden="true" style="${k==="unity"?"filter:brightness(0) invert(1);":""}">${n?LG[k]:""}</span>`;
@@ -298,10 +328,10 @@ const projects=[
  {title:"Blender 3D Model",cat:"3D modeling",desc:"3D Render Of SilverSurfer From Fantastic 4",tools:["blender"],live:"",repo:"",image:"/Images/SilverSurfer5.png"},
  {title:"Blender 3D Model",cat:"3D modeling",desc:"3D Render Of Backrooms",tools:["blender"],live:"",repo:"",image:"/Images/Backr.png"},
  {title:"Blender 3D Model",cat:"3D modeling",desc:"3D Render Of A Liminal Place",tools:["blender"],live:"",repo:"",image:"/Images/Untitled.png"},
- {title:"Blender 3D Model",cat:"3D modeling",desc:"3D Render Of WitherStorm From Minecraft",tools:["blender"],live:"",repo:"",image:"/Images/WitherStorm.png"},
- {title:"Blender 3D Model",cat:"3D modeling",desc:"3D Render Of Slenderman",tools:["blender"],live:"",repo:"",image:"/Images/Slender1.png"},
- {title:"Unity Game Project",cat:"Game development",desc:"Visit my Itch.io profile to see the game.",tools:["blender","unity","fl"],live:"",repo:"https://froxy123.itch.io/",image:"/Images/SdmUHV.png"},
- {title:"Roblox Game Project",cat:"Game development",desc:"Visit my Roblox profile to see the game.",tools:["blender","roblox","fl"],live:"",repo:"https://www.roblox.com/games/110182131848821",image:"/Images/Back4.png"}];
+ {title:"Blender 3D Model",cat:"3D modeling",desc:"3D Render Of WitherStorm From Minecraft",tools:["blender"],live:"",repo:"",image:"images/WitherStorm.png"},
+ {title:"Blender 3D Model",cat:"3D modeling",desc:"3D Render Of Slenderman",tools:["blender"],live:"",repo:"",image:"images/Slender1.png"},
+ {title:"Unity Game Project",cat:"Game development",desc:"Visit my Itch.io profile to see the game.",tools:["blender","unity","fl"],live:"",repo:"https://froxy123.itch.io/",image:"images/SdmUHV.png"},
+ {title:"Roblox Game Project",cat:"Game development",desc:"Visit my Roblox profile to see the game.",tools:["blender","roblox","fl"],live:"",repo:"https://www.roblox.com/games/110182131848821",image:"images/Back4.png"}];
 /* ================================== */
 const $=(s,r=document)=>r.querySelector(s),esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -311,7 +341,8 @@ rows.forEach(r=>r.querySelector("button").onclick=()=>rows.forEach(x=>{const o=x
 rows[0].querySelector("button").click();
 const ks=Object.keys(LG),hf=[...ks,...ks];
 $("#mq").innerHTML="<div>"+[...hf,...hf].map(k=>chip(k)).join("")+"</div>";
-$("#tl").innerHTML=experience.map(([d,t,p])=>`<li class="rv"><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p class="mut">${esc(p)}</p></div></li>`).join("");
+const BADGE='<svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect class="pp" x="2" y="2" width="196" height="136" rx="3" stroke-width="1.8"/><rect x="8" y="8" width="184" height="124" rx="1.5" stroke-width=".8" opacity=".55"/><rect x="12" y="12" width="176" height="116" stroke-width=".5" stroke-dasharray="2 3" opacity=".4"/><g class="sl" stroke-width="1.1"><path d="M8 22V8h14M178 8h14v14M192 118v14h-14M22 132H8v-14"/><path d="M14 28c0-8 6-14 14-14" opacity=".7"/><path d="M186 28c0-8-6-14-14-14M14 112c0 8 6 14 14 14M186 112c0 8-6 14-14 14" opacity=".7"/></g><g opacity=".13" stroke-width=".7"><circle cx="100" cy="72" r="58"/><circle cx="100" cy="72" r="52"/><circle cx="100" cy="72" r="46"/><circle cx="100" cy="72" r="40"/><circle cx="100" cy="72" r="34"/></g><circle class="sl" cx="100" cy="26" r="8.5"/><path class="sl" d="M100 20.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/><path d="M58 46h84" stroke-width="3.2"/><path d="M76 54h48" stroke-width="1.2" opacity=".7"/><path d="M42 68h116M48 75h104M54 82h92" stroke-width=".9" opacity=".55"/><path class="sl" d="M72 96h56" stroke-width="1.6"/><path d="M84 101h32" stroke-width=".8" opacity=".5"/><path class="sl" d="M22 114c5-10 9 6 14-2s7-5 11 0 6-4 10-2" stroke-width="1.3"/><path d="M20 120h46" stroke-width=".9"/><path d="M26 125h34" stroke-width=".6" opacity=".5"/><path d="M80 120h40" stroke-width=".9" opacity=".7"/><path class="rb" d="M149 118l-6 16 9-4.5 9 4.5-6-16z"/><path class="rb" d="M163 118l-3 14 7-3.5 7 3.5-6-14z" opacity=".75"/><circle class="rb" cx="158" cy="108" r="14"/><circle cx="158" cy="108" r="10.5" stroke="#000" stroke-width=".9" opacity=".55"/><path d="M158 101.5l1.9 4 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#000" stroke="none" opacity=".75"/></svg>';
+$("#tl").innerHTML=experience.map(([d,t,p],i)=>{const m=p.replace("🏅","").trim().match(/^(.*?)\s*\[(.*)\]$/)||[0,p,""];return `<li class="rv"><span class="cd-sp"></span><span class="cd-sp"></span><span class="cd-sp"></span><span class="cd-no">0${i+1}</span><div class="cd-main"><h3 class="cd-name">${esc(m[1])}</h3>${m[2]?`<p class="cd-en">${esc(m[2])}</p>`:""}<p class="cd-iss"><img class="cd-logo" src="${esc(ACADEMY_LOGO)}" alt="" onerror="this.outerHTML='<span class=&quot;cd-logo ph&quot; aria-hidden=&quot;true&quot;>LOGO</span>'"><span>${esc(t)}</span></p><div class="cd-tags"><span>${esc(d.replace(/[\[\]]/g,""))}</span></div></div><span class="cd-ic" aria-hidden="true">${BADGE}</span></li>`}).join("");
 $("#pj").innerHTML=projects.map(p=>`<article class="card rv" data-c="${esc(p.cat)}"><div class="pv"><img src="${esc(p.image)}" alt="No Photo!"></div>
 <div class="bd"><div class="meta"><b>${esc(p.cat)}</b></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
 <div class="tools">${p.tools.map(k=>chip(k)).join("")}</div>
